@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Police Public Service — Pelayanan Kepolisian Terpadu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy-950:#172554; --navy-900:#1e3a8a; --navy-800:#1e40af;
+    --gold-300:#fcd34d; --gold-400:#fbbf24; --gold-500:#f59e0b; --gold-600:#d97706; --gold-700:#b45309;
+    --white:#ffffff;
+    --slate-50:#f8fafc; --slate-100:#f1f5f9; --slate-200:#e2e8f0; --slate-300:#cbd5e1;
+    --slate-400:#94a3b8; --slate-500:#64748b; --slate-600:#475569; --slate-700:#334155; --slate-900:#0f172a;
+    --red-300:#fca5a5; --red-500:#ef4444; --red-600:#dc2626;
+    --amber-50:#fffbeb; --amber-200:#fde68a;
+    --emerald-300:#6ee7b7; --emerald-400:#34d399;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; color:var(--slate-900); background:#fff;
+    font-family:'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p,ul,figure{ margin:0; padding:0; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  input,select,textarea{ font-family:inherit; font-size:inherit; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  :focus-visible{ outline:2px solid var(--gold-500); outline-offset:2px; }
+  .ff-display{ font-family:'Source Serif 4', Georgia, serif; }
+  .ff-mono{ font-family:'JetBrains Mono', ui-monospace, monospace; }
+  .hidden{ display:none !important; }
+
+  .container{ max-width:72rem; margin:0 auto; padding:0 1rem; }
+  @media(min-width:640px){ .container{ padding:0 1.5rem; } }
+  .section{ padding:5rem 0; }
+  @media(min-width:640px){ .section{ padding:6rem 0; } }
+  .section-head{ max-width:36rem; }
+  .eyebrow{ font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-600); }
+  .section-title{ font-size:1.5rem; font-weight:600; color:var(--navy-950); margin-top:.5rem; }
+  @media(min-width:640px){ .section-title{ font-size:1.875rem; } }
+  .section-desc{ color:var(--slate-500); margin-top:.75rem; font-size:.9375rem; line-height:1.6; }
+
+  .grid{ display:grid; gap:1.25rem; }
+  .grid-2{ grid-template-columns:1fr; }
+  .grid-3{ grid-template-columns:1fr; }
+  .grid-4{ grid-template-columns:1fr; }
+  @media(min-width:640px){
+    .grid-2{ grid-template-columns:1fr 1fr; }
+    .grid-3{ grid-template-columns:1fr 1fr; }
+    .grid-4{ grid-template-columns:1fr 1fr; }
+  }
+  @media(min-width:1024px){
+    .grid-3{ grid-template-columns:1fr 1fr 1fr; }
+    .grid-4{ grid-template-columns:1fr 1fr 1fr 1fr; }
+  }
+
+  .icon{ width:20px; height:20px; flex-shrink:0; display:inline-block; vertical-align:middle; }
+  .icon-14{ width:14px; height:14px; }
+  .icon-16{ width:16px; height:16px; }
+  .icon-18{ width:18px; height:18px; }
+  .icon-20{ width:20px; height:20px; }
+  .icon-24{ width:24px; height:24px; }
+  .icon-32{ width:32px; height:32px; }
+  .spin{ animation:spin .8s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    border-radius:.75rem; font-size:.875rem; font-weight:600; padding:.875rem 1.5rem;
+    border:1px solid transparent; transition:background-color .2s ease, opacity .2s ease;
+    white-space:nowrap;
+  }
+  .btn:disabled{ opacity:.7; cursor:not-allowed; }
+  .btn--primary{ background:var(--navy-950); color:#fff; }
+  .btn--primary:hover:not(:disabled){ background:var(--navy-900); }
+  .btn--gold{ background:var(--gold-400); color:var(--navy-950); }
+  .btn--gold:hover:not(:disabled){ background:var(--gold-300); }
+  .btn--outline{ background:#fff; color:var(--slate-700); border-color:var(--slate-200); }
+  .btn--outline:hover:not(:disabled){ background:var(--slate-50); }
+  .btn--ghost-dark{ background:transparent; color:#fff; border-color:rgba(255,255,255,.2); }
+  .btn--ghost-dark:hover:not(:disabled){ background:rgba(255,255,255,.08); }
+  .btn--block{ width:100%; }
+  .btn--sm{ padding:.625rem .875rem; }
+  .btn--icon{ padding:.625rem; border-radius:.65rem; }
+
+  .seal{ position:relative; }
+  .seal__center{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .seal-spin{ animation:sealSpin 50s linear infinite; }
+  @keyframes sealSpin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+
+  .navbar{ position:sticky; top:0; z-index:30; background:#fff; border-bottom:1px solid transparent; transition:box-shadow .2s, border-color .2s; }
+  .navbar.is-scrolled{ box-shadow:0 1px 2px rgba(15,23,42,.06); border-bottom-color:var(--slate-100); }
+  .navbar__inner{ height:4rem; display:flex; align-items:center; justify-content:space-between; }
+  .navbar__logo{ display:flex; align-items:center; gap:.65rem; color:var(--navy-950); }
+  .navbar__logo-text p:first-child{ font-weight:600; font-size:.9375rem; color:var(--navy-950); line-height:1.2; }
+  .navbar__logo-text p:last-child{ font-size:.75rem; color:var(--slate-500); display:none; }
+  @media(min-width:640px){ .navbar__logo-text p:last-child{ display:block; } }
+  .navbar__links{ display:none; align-items:center; gap:.25rem; }
+  @media(min-width:768px){ .navbar__links{ display:flex; } }
+  .navbar__link{ background:none; border:none; padding:.5rem .875rem; border-radius:.5rem; font-size:.875rem; font-weight:500; color:var(--slate-600); transition:background-color .2s,color .2s; }
+  .navbar__link:hover{ background:var(--slate-50); color:var(--navy-950); }
+  .navbar__cta{ display:none; }
+  @media(min-width:640px){ .navbar__cta{ display:inline-flex; } }
+  .navbar__toggle{ display:inline-flex; background:none; border:none; padding:.5rem; border-radius:.5rem; color:var(--navy-950); }
+  .navbar__toggle:hover{ background:var(--slate-50); }
+  @media(min-width:768px){ .navbar__toggle{ display:none; } }
+  .navbar__right{ display:flex; align-items:center; gap:.5rem; }
+
+  .mobile-menu{ display:none; border-top:1px solid var(--slate-100); background:#fff; padding:.75rem 1rem 1rem; }
+  .mobile-menu.is-open{ display:block; }
+  .mobile-menu__link{ display:block; width:100%; text-align:left; background:none; border:none; padding:.65rem .75rem; border-radius:.5rem; font-size:.875rem; font-weight:500; color:var(--slate-700); }
+  .mobile-menu__link:hover{ background:var(--slate-50); }
+
+  .hero{ position:relative; overflow:hidden; background:linear-gradient(135deg, var(--navy-950), var(--navy-900)); }
+  .hero__seal-bg{ position:absolute; top:-4rem; right:-4rem; color:var(--gold-400); opacity:.1; pointer-events:none; }
+  .hero__inner{ position:relative; padding:4rem 0 5rem; display:grid; gap:3rem; align-items:center; }
+  @media(min-width:640px){ .hero__inner{ padding:6rem 0 7rem; } }
+  @media(min-width:1024px){ .hero__inner{ grid-template-columns:1fr 1fr; } }
+  .hero__badge{ display:inline-flex; align-items:center; gap:.5rem; border-radius:999px; padding:.4rem .9rem; font-size:.75rem; font-weight:500; color:var(--gold-300); background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); }
+  .hero__title{ font-size:2rem; font-weight:600; color:#fff; margin-top:1.25rem; line-height:1.2; }
+  @media(min-width:640px){ .hero__title{ font-size:2.5rem; } }
+  @media(min-width:1024px){ .hero__title{ font-size:3rem; } }
+  .hero__desc{ color:#bfdbfe; font-size:1rem; margin-top:1rem; max-width:32rem; line-height:1.6; }
+  @media(min-width:640px){ .hero__desc{ font-size:1.125rem; } }
+  .hero__actions{ display:flex; flex-direction:column; gap:.75rem; margin-top:2rem; }
+  @media(min-width:640px){ .hero__actions{ flex-direction:row; } }
+
+  .hero__panel{ border-radius:1.25rem; padding:1.5rem; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); }
+  .hero__panel-head{ display:flex; align-items:center; justify-content:space-between; padding-bottom:1rem; margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,.1); }
+  .hero__panel-head p{ font-size:.875rem; font-weight:600; color:#fff; }
+  .hero__status{ display:inline-flex; align-items:center; gap:.4rem; font-size:.75rem; color:var(--emerald-300); }
+  .hero__dot{ width:6px; height:6px; border-radius:999px; background:var(--emerald-400); }
+  .hero__list{ display:flex; flex-direction:column; gap:.6rem; }
+  .hero-row{ display:flex; align-items:center; gap:.75rem; border-radius:.75rem; padding:.6rem .75rem; background:rgba(255,255,255,.045); }
+  .hero-row__icon{ width:2rem; height:2rem; border-radius:.5rem; background:var(--gold-400); color:var(--navy-950); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .hero-row__name{ font-size:.875rem; color:#fff; flex:1; }
+  .hero-row__status{ font-size:.75rem; font-weight:500; color:var(--emerald-300); }
+  .hero__stats{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,.1); }
+  .hero__stat-num{ font-size:1.5rem; font-weight:600; color:#fff; }
+  .hero__stat-label{ font-size:.75rem; color:#93c5fd; }
+
+  .reveal{ opacity:0; transform:translateY(1.25rem); transition:opacity .7s ease-out, transform .7s ease-out; }
+  .reveal--visible{ opacity:1; transform:translateY(0); }
+
+  .service-card{ border-radius:1rem; border:1px solid var(--slate-200); background:#fff; padding:1.5rem; transition:border-color .3s, box-shadow .3s; }
+  .service-card:hover{ border-color:#bfdbfe; box-shadow:0 12px 30px -18px rgba(23,37,84,.35); }
+  .service-card__icon{ width:2.75rem; height:2.75rem; border-radius:.85rem; background:var(--navy-950); color:var(--gold-400); display:flex; align-items:center; justify-content:center; transition:background-color .2s, color .2s; }
+  .service-card:hover .service-card__icon{ background:var(--gold-400); color:var(--navy-950); }
+  .service-card__name{ font-weight:600; color:var(--navy-950); margin-top:1rem; }
+  .service-card__fullname{ font-size:.75rem; color:var(--slate-400); margin-top:.15rem; }
+  .service-card__desc{ font-size:.875rem; color:var(--slate-500); margin-top:.75rem; line-height:1.55; }
+  .service-card__reqs{ margin-top:1rem; display:flex; flex-direction:column; gap:.4rem; }
+  .service-card__reqs li{ display:flex; align-items:flex-start; gap:.5rem; font-size:.75rem; color:var(--slate-500); }
+  .service-card__reqs li .icon{ color:var(--navy-900); margin-top:2px; }
+  .service-card__cta{ margin-top:1.25rem; background:none; border:none; display:inline-flex; align-items:center; gap:.4rem; font-size:.875rem; font-weight:600; color:var(--navy-950); }
+  .service-card__cta:hover{ color:var(--gold-600); }
+
+  .requirements-section{ background:var(--slate-50); border-top:1px solid var(--slate-100); border-bottom:1px solid var(--slate-100); }
+  .requirement-card{ border-radius:1rem; background:#fff; border:1px solid var(--slate-200); padding:1.5rem; }
+  .requirement-card__head{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+  .requirement-card__title{ display:flex; align-items:center; gap:.5rem; min-width:0; }
+  .requirement-card__title .icon{ color:var(--navy-900); }
+  .requirement-card__title span{ font-weight:600; font-size:.875rem; color:var(--navy-950); }
+  .badge-required{ flex-shrink:0; display:inline-flex; align-items:center; border-radius:999px; background:var(--amber-50); border:1px solid var(--amber-200); color:var(--gold-700); font-size:.7rem; font-weight:600; padding:.3rem .6rem; }
+  .requirement-card__list{ margin-top:1rem; display:flex; flex-direction:column; gap:.5rem; }
+  .requirement-card__list li{ display:flex; align-items:flex-start; gap:.5rem; font-size:.875rem; color:var(--slate-600); }
+  .requirement-card__list li .icon{ color:var(--navy-900); margin-top:2px; }
+
+  .step-card{ border-radius:1rem; border:1px solid var(--slate-200); padding:1.25rem; }
+  .step-card__num{ font-size:1.5rem; font-weight:600; color:var(--gold-500); }
+  .step-card__title{ font-weight:600; color:var(--navy-950); margin-top:.5rem; font-size:.875rem; }
+  .step-card__desc{ font-size:.875rem; color:var(--slate-500); margin-top:.4rem; line-height:1.55; }
+
+  .info-columns{ margin-top:4rem; display:grid; gap:2.5rem; }
+  @media(min-width:1024px){ .info-columns{ grid-template-columns:1fr 1fr; } }
+  .faq-item{ border:1px solid var(--slate-200); border-radius:.75rem; overflow:hidden; margin-bottom:.75rem; }
+  .faq-question{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:.75rem; background:#fff; border:none; padding:.875rem 1rem; text-align:left; font-size:.875rem; font-weight:500; color:var(--slate-800); }
+  .faq-question:hover{ background:var(--slate-50); }
+  .faq-chevron{ color:var(--slate-400); transition:transform .2s; flex-shrink:0; }
+  .faq-item.is-open .faq-chevron{ transform:rotate(180deg); }
+  .faq-answer{ display:none; padding:0 1rem 1rem; font-size:.875rem; color:var(--slate-500); line-height:1.6; }
+  .faq-item.is-open .faq-answer{ display:block; }
+
+  .info-panel{ border-radius:1rem; background:var(--navy-950); color:#fff; padding:2rem; height:fit-content; }
+  .info-panel .icon{ color:var(--gold-400); }
+  .info-panel h3{ margin-top:1rem; font-size:1.125rem; font-weight:600; }
+  .info-panel p{ color:#bfdbfe; font-size:.875rem; margin-top:.5rem; line-height:1.6; }
+  .info-panel__row{ margin-top:1rem; border-radius:.75rem; padding:.75rem 1rem; background:rgba(255,255,255,.045); display:flex; align-items:center; justify-content:space-between; }
+  .info-panel__row span:first-child{ font-size:.875rem; color:#bfdbfe; }
+  .info-panel__row span:last-child{ font-size:.875rem; font-weight:600; }
+
+  .contact-card{ border-radius:1rem; background:#fff; border:1px solid var(--slate-200); padding:1.5rem; }
+  .contact-card__icon{ width:2.5rem; height:2.5rem; border-radius:.75rem; background:var(--navy-950); color:var(--gold-400); display:flex; align-items:center; justify-content:center; }
+  .contact-card h3{ font-weight:600; color:var(--navy-950); margin-top:1rem; font-size:.875rem; }
+  .contact-card p{ font-size:.875rem; color:var(--slate-500); margin-top:.4rem; line-height:1.55; }
+
+  .footer{ background:var(--navy-950); }
+  .footer__inner{ padding:3rem 0; display:grid; gap:1.5rem; align-items:center; }
+  @media(min-width:640px){ .footer__inner{ grid-template-columns:1fr 1fr; } }
+  .footer__brand{ display:flex; align-items:center; gap:.75rem; color:var(--gold-400); }
+  .footer__brand-text p:first-child{ font-weight:600; color:#fff; }
+  .footer__brand-text p:last-child{ font-size:.75rem; color:#93c5fd; margin-top:.1rem; }
+  .footer__note{ font-size:.75rem; color:#93c5fd; line-height:1.6; }
+  @media(min-width:640px){ .footer__note{ text-align:right; } }
+
+  .form-page{ min-height:100vh; background:var(--slate-50); }
+  .form-topbar{ position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--slate-100); }
+  .form-topbar__inner{ height:4rem; display:flex; align-items:center; justify-content:space-between; }
+  .form-topbar__brand{ display:flex; align-items:center; gap:.65rem; color:var(--navy-950); }
+  .form-topbar__brand p{ font-weight:600; color:var(--navy-950); font-size:.875rem; }
+  .form-topbar__back{ display:inline-flex; align-items:center; gap:.4rem; background:none; border:none; font-size:.875rem; font-weight:500; color:var(--slate-500); }
+  .form-topbar__back:hover{ color:var(--navy-950); }
+  .form-container{ max-width:48rem; margin:0 auto; padding:2rem 1rem; }
+  @media(min-width:640px){ .form-container{ padding:3rem 1.5rem; } }
+
+  .form-card{ border-radius:1rem; background:#fff; border:1px solid var(--slate-200); padding:1.25rem; display:flex; flex-direction:column; gap:1.25rem; margin-top:2rem; }
+  @media(min-width:640px){ .form-card{ padding:1.5rem; } }
+  .service-preview{ display:flex; align-items:center; gap:.75rem; padding-bottom:1rem; border-bottom:1px solid var(--slate-100); }
+  .service-preview__icon{ width:2.5rem; height:2.5rem; border-radius:.75rem; background:var(--navy-950); color:var(--gold-400); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .service-preview__label{ font-size:.75rem; color:var(--slate-500); }
+  .service-preview__name{ font-size:.875rem; font-weight:600; color:var(--slate-900); }
+
+  .field{ display:block; }
+  .field__label{ display:block; font-size:.875rem; font-weight:500; color:var(--slate-700); margin-bottom:.4rem; }
+  .field__required{ color:var(--red-500); }
+  .field__control{ width:100%; border-radius:.75rem; border:1px solid var(--slate-200); padding:.625rem 1rem; font-size:.875rem; color:var(--slate-900); background:#fff; transition:border-color .2s, box-shadow .2s; }
+  .field__control::placeholder{ color:var(--slate-400); }
+  .field__control:focus{ outline:none; border-color:var(--navy-800); box-shadow:0 0 0 3px rgba(30,64,175,.15); }
+  .field__control.is-invalid{ border-color:var(--red-300); }
+  .field__control.is-invalid:focus{ box-shadow:0 0 0 3px rgba(239,68,68,.15); }
+  textarea.field__control{ resize:none; }
+  .field__error{ display:none; align-items:center; gap:.3rem; margin-top:.4rem; font-size:.75rem; color:var(--red-600); }
+  .field-row{ display:grid; gap:1.25rem; }
+  @media(min-width:640px){ .field-row{ grid-template-columns:1fr 1fr; } }
+
+  .verify-head{ display:flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:600; color:var(--slate-900); }
+  .verify-head .icon{ color:var(--navy-900); }
+  .verify-sub{ font-size:.75rem; color:var(--slate-500); margin-top:.35rem; }
+
+  .upload-zone{ cursor:pointer; border-radius:1rem; border:2px dashed var(--slate-300); background:var(--slate-50); padding:2rem; text-align:center; transition:border-color .2s, background-color .2s; }
+  .upload-zone:hover{ border-color:var(--navy-800); background:#eff6ff; }
+  .upload-zone.dragover{ border-color:var(--gold-400); background:var(--amber-50); }
+  .upload-zone.upload-zone--error{ border-color:var(--red-300); background:#fef2f2; }
+  .upload-zone .icon{ color:var(--slate-400); margin:0 auto .75rem; }
+  .upload-zone p:first-of-type{ font-size:.875rem; font-weight:500; color:var(--slate-700); }
+  .upload-zone p:first-of-type span{ color:var(--navy-900); text-decoration:underline; }
+  .upload-zone p:last-of-type{ font-size:.75rem; color:var(--slate-500); margin-top:.25rem; }
+
+  .upload-preview{ display:none; align-items:center; gap:1rem; border-radius:1rem; border:1px solid var(--slate-200); background:#fff; padding:1rem; }
+  .upload-preview__thumb{ width:4rem; height:4rem; border-radius:.75rem; overflow:hidden; background:var(--slate-100); flex-shrink:0; }
+  .upload-preview__thumb img{ width:100%; height:100%; object-fit:cover; }
+  .upload-preview__info{ flex:1; min-width:0; }
+  .upload-preview__name{ font-size:.875rem; font-weight:600; color:var(--slate-900); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .upload-preview__size{ font-size:.75rem; color:var(--slate-500); }
+  .upload-preview__actions{ display:flex; gap:.5rem; }
+  .upload-preview__actions .btn{ color:var(--slate-600); border:1px solid var(--slate-200); background:#fff; }
+  .upload-preview__actions .btn:hover{ background:var(--slate-50); }
+
+  .modal{ position:fixed; inset:0; z-index:40; display:none; align-items:flex-end; justify-content:center; }
+  .modal.is-open{ display:flex; }
+  @media(min-width:640px){ .modal{ align-items:center; } }
+  .modal__backdrop{ position:absolute; inset:0; background:rgba(15,23,42,.6); }
+  .modal__panel{ position:relative; background:#fff; width:100%; max-height:90vh; overflow-y:auto; border-radius:1.5rem 1.5rem 0 0; box-shadow:0 25px 50px -12px rgba(0,0,0,.35); }
+  @media(min-width:640px){ .modal__panel{ max-width:32rem; border-radius:1.5rem; } }
+  .modal__header{ position:sticky; top:0; background:#fff; border-bottom:1px solid var(--slate-100); padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+  .modal__header h2{ font-size:1.25rem; font-weight:600; color:var(--navy-950); }
+  .modal__close{ background:none; border:none; padding:.5rem; border-radius:.5rem; color:var(--slate-500); }
+  .modal__close:hover{ background:var(--slate-100); }
+  .modal__body{ padding:1.25rem 1.5rem; }
+  .preview-row{ display:flex; align-items:flex-start; gap:.75rem; padding:.75rem 0; border-bottom:1px solid var(--slate-100); }
+  .preview-row .icon{ color:var(--slate-400); margin-top:2px; }
+  .preview-row__label{ font-size:.75rem; color:var(--slate-500); }
+  .preview-row__value{ font-size:.875rem; font-weight:500; color:var(--slate-900); word-break:break-word; }
+  .preview-file{ display:flex; align-items:center; gap:.75rem; margin-top:.5rem; }
+  .preview-file img{ width:3.5rem; height:3.5rem; border-radius:.6rem; object-fit:cover; border:1px solid var(--slate-200); flex-shrink:0; }
+  .preview-warning{ display:flex; gap:.6rem; border-radius:.75rem; background:var(--amber-50); border:1px solid var(--amber-200); padding:.9rem; margin-top:1rem; }
+  .preview-warning .icon{ color:var(--gold-600); margin-top:2px; }
+  .preview-warning p{ font-size:.75rem; color:#92400e; line-height:1.5; }
+  .modal__footer{ position:sticky; bottom:0; background:#fff; border-top:1px solid var(--slate-100); padding:1rem 1.5rem; display:flex; flex-direction:column; gap:.75rem; }
+  @media(min-width:640px){ .modal__footer{ flex-direction:row; } }
+  .modal__footer .btn{ flex:1; }
+
+  .success-page{ min-height:100vh; background:var(--navy-950); display:flex; align-items:center; justify-content:center; padding:4rem 1rem; position:relative; overflow:hidden; }
+  .success-page__seal{ position:absolute; top:-2.5rem; right:-2.5rem; color:var(--gold-400); opacity:.1; pointer-events:none; }
+  .success-card{ position:relative; max-width:28rem; width:100%; text-align:center; }
+  .success-icon{ width:4rem; height:4rem; border-radius:1rem; background:var(--gold-400); color:var(--navy-950); display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; }
+  .success-card h1{ font-size:1.5rem; font-weight:600; color:#fff; }
+  @media(min-width:640px){ .success-card h1{ font-size:1.875rem; } }
+  .success-card__desc{ color:#bfdbfe; font-size:.875rem; margin-top:.75rem; line-height:1.6; }
+  .success-id-card{ margin-top:2rem; border-radius:1rem; padding:1.25rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); }
+  .success-id-card p:first-child{ font-size:.75rem; color:#93c5fd; text-transform:uppercase; letter-spacing:.06em; }
+  .success-id-card p:last-child{ font-size:1.25rem; color:var(--gold-400); margin-top:.25rem; }
+  .success-actions{ margin-top:2rem; display:flex; flex-direction:column; gap:.75rem; }
+
+  #toast-host{ position:fixed; bottom:1rem; left:0; right:0; z-index:50; display:flex; justify-content:center; padding:0 1rem; opacity:0; pointer-events:none; transition:opacity .2s ease; }
+  #toast-host.is-visible{ opacity:1; }
+  .toast{ display:flex; align-items:center; gap:.5rem; border-radius:.75rem; padding:.75rem 1rem; font-size:.875rem; font-weight:500; color:#fff; background:var(--navy-950); box-shadow:0 10px 25px -10px rgba(0,0,0,.4); }
+  .toast--error{ background:var(--red-600); }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="view-home">
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#beranda" class="navbar__logo" data-scroll-to="beranda">
+        <span id="seal-navbar"></span>
+        <span class="navbar__logo-text">
+          <p class="ff-display">Police Public Service</p>
+          <p>Pelayanan Kepolisian Terpadu</p>
+        </span>
+      </a>
+      <nav class="navbar__links">
+        <button type="button" class="navbar__link" data-scroll-to="beranda">Home</button>
+        <button type="button" class="navbar__link" data-scroll-to="layanan">Services</button>
+        <button type="button" class="navbar__link" data-scroll-to="persyaratan">Requirements</button>
+        <button type="button" class="navbar__link" data-scroll-to="informasi">Information</button>
+        <button type="button" class="navbar__link" data-scroll-to="kontak">Contact</button>
+      </nav>
+      <div class="navbar__right">
+        <button type="button" class="btn btn--primary btn--sm navbar__cta" data-apply="">Ajukan Pelayanan</button>
+        <button type="button" class="navbar__toggle" id="nav-toggle" aria-label="Menu"></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <button type="button" class="mobile-menu__link" data-scroll-to="beranda">Home</button>
+      <button type="button" class="mobile-menu__link" data-scroll-to="layanan">Services</button>
+      <button type="button" class="mobile-menu__link" data-scroll-to="persyaratan">Requirements</button>
+      <button type="button" class="mobile-menu__link" data-scroll-to="informasi">Information</button>
+      <button type="button" class="mobile-menu__link" data-scroll-to="kontak">Contact</button>
+      <button type="button" class="btn btn--primary btn--block" style="margin-top:.5rem" data-apply="">Ajukan Pelayanan</button>
+    </div>
+  </header>
+
+  <section class="hero" id="beranda">
+    <div class="hero__seal-bg" id="seal-hero"></div>
+    <div class="container hero__inner">
+      <div class="reveal">
+        <span class="hero__badge"><span id="icon-hero-shield"></span>Layanan Online 24/7</span>
+        <h1 class="ff-display hero__title">Pelayanan Kepolisian Terpadu</h1>
+        <p class="hero__desc">Ajukan berbagai dokumen dan lisensi kepolisian dengan mudah melalui sistem pelayanan online.</p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--gold" data-apply="">Ajukan Pelayanan <span id="icon-hero-arrow"></span></button>
+          <button type="button" class="btn btn--ghost-dark" data-scroll-to="layanan">Lihat Layanan</button>
+        </div>
+      </div>
+      <div class="hero__panel">
+        <div class="hero__panel-head">
+          <p>Portal Pelayanan</p>
+          <span class="hero__status"><span class="hero__dot"></span>Online</span>
+        </div>
+        <div class="hero__list" id="hero-preview-list"></div>
+        <div class="hero__stats">
+          <div>
+            <p class="ff-display hero__stat-num" id="hero-counter">0</p>
+            <p class="hero__stat-label">Jenis Layanan</p>
+          </div>
+          <div>
+            <p class="ff-display hero__stat-num">24/7</p>
+            <p class="hero__stat-label">Pengajuan Online</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="layanan">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Layanan Kami</p>
+        <h2 class="ff-display section-title">Jenis Pelayanan Tersedia</h2>
+        <p class="section-desc">Pilih layanan yang Anda butuhkan, lengkapi data diri, dan ajukan langsung dari perangkat Anda.</p>
+      </div>
+      <div class="grid grid-3" id="services-grid" style="margin-top:2.5rem"></div>
+    </div>
+  </section>
+
+  <section class="requirements-section" id="persyaratan">
+    <div class="section container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Sebelum Mengajukan</p>
+        <h2 class="ff-display section-title">Persyaratan Pelayanan</h2>
+        <p class="section-desc">Pastikan dokumen berikut telah Anda siapkan sebelum mengisi formulir pengajuan.</p>
+      </div>
+      <div class="grid grid-2" id="requirements-grid" style="margin-top:2.5rem"></div>
+    </div>
+  </section>
+
+  <section class="section" id="informasi">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Informasi</p>
+        <h2 class="ff-display section-title">Cara Kerja Sistem</h2>
+      </div>
+      <div class="grid grid-4" id="steps-grid" style="margin-top:2.5rem"></div>
+
+      <div class="info-columns">
+        <div>
+          <h3 class="ff-display" style="font-size:1.25rem;font-weight:600;color:var(--navy-950)">Pertanyaan Umum</h3>
+          <div id="faq-list" style="margin-top:1.25rem"></div>
+        </div>
+        <div class="info-panel">
+          <span id="icon-clock-panel"></span>
+          <h3>Jam Pelayanan</h3>
+          <p>Pengajuan online dapat dikirim kapan saja. Pesan Anda akan diproses oleh petugas selama jam operasional berikut:</p>
+          <div class="info-panel__row"><span>Setiap Hari</span><span class="ff-mono">16.00 – 23.00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="requirements-section" id="kontak" style="border-bottom:none">
+    <div class="section container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Kontak</p>
+        <h2 class="ff-display section-title">Hubungi Kami</h2>
+        <p class="section-desc">Untuk pengajuan dokumen atau lisensi, gunakan tombol "Ajukan Pelayanan" di atas. Untuk hal lainnya, hubungi kanal berikut.</p>
+      </div>
+      <div class="grid grid-3" style="margin-top:2.5rem">
+        <div class="contact-card">
+          <div class="contact-card__icon"><span id="icon-contact-users"></span></div>
+          <h3>Discord Komunitas</h3>
+          <p>Bergabung dengan server Discord untuk informasi dan diskusi.</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card__icon"><span id="icon-contact-radio"></span></div>
+          <h3>Radio Dalam Game</h3>
+          <p>Hubungi petugas berjaga melalui frekuensi radio kepolisian.</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card__icon"><span id="icon-contact-clock"></span></div>
+          <h3>Jam Operasional</h3>
+          <p>Petugas aktif melayani setiap hari pukul 16.00 – 23.00.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span id="seal-footer"></span>
+        <span class="footer__brand-text">
+          <p class="ff-display">Police Public Service</p>
+          <p>Pelayanan Kepolisian Terpadu</p>
+        </span>
+      </div>
+      <p class="footer__note">Portal ini merupakan bagian dari layanan roleplay pada server GTA SA-MP dan tidak berafiliasi dengan instansi pemerintah resmi mana pun.</p>
+    </div>
+  </footer>
+</div>
+
+<div id="view-form" class="form-page hidden">
+  <header class="form-topbar">
+    <div class="container form-topbar__inner">
+      <div class="form-topbar__brand">
+        <span id="seal-form"></span>
+        <p class="ff-display">Police Public Service</p>
+      </div>
+      <button type="button" class="form-topbar__back" id="btn-cancel-form"><span id="icon-back"></span>Kembali</button>
+    </div>
+  </header>
+
+  <div class="form-container">
+    <p class="eyebrow">Langkah 1 dari 3</p>
+    <h1 class="ff-display" style="font-size:1.5rem;font-weight:600;color:var(--navy-950);margin-top:.25rem">Formulir Pengajuan</h1>
+    <p style="font-size:.875rem;color:var(--slate-500);margin-top:.25rem">Lengkapi data diri Anda dengan benar sesuai identitas.</p>
+
+    <form id="application-form" novalidate>
+      <div class="form-card">
+        <div class="service-preview">
+          <div class="service-preview__icon" id="service-preview-icon"></div>
+          <div>
+            <p class="service-preview__label">Jenis Pelayanan Dipilih</p>
+            <p class="service-preview__name" id="service-preview-name"></p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Jenis Pelayanan <span class="field__required">*</span></span>
+          <select class="field__control" id="field-service"></select>
+          <span class="field__error" id="error-service"></span>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Nama Lengkap <span class="field__required">*</span></span>
+            <input type="text" class="field__control" id="field-fullname" placeholder="Sesuai identitas" />
+            <span class="field__error" id="error-fullname"></span>
+          </label>
+          <label class="field">
+            <span class="field__label">Nomor IC <span class="field__required">*</span></span>
+            <input type="text" class="field__control" id="field-icnumber" placeholder="Contoh: 123456" />
+            <span class="field__error" id="error-icnumber"></span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Tempat, Tanggal Lahir <span class="field__required">*</span></span>
+            <input type="text" class="field__control" id="field-birthdate" placeholder="Contoh: Los Santos, 10 Januari 2005" />
+            <span class="field__error" id="error-birthdate"></span>
+          </label>
+          <label class="field">
+            <span class="field__label">Jenis Kelamin <span class="field__required">*</span></span>
+            <select class="field__control" id="field-gender">
+              <option value="">Pilih jenis kelamin</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+            <span class="field__error" id="error-gender"></span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Alamat <span class="field__required">*</span></span>
+          <textarea class="field__control" id="field-address" rows="3" placeholder="Alamat lengkap tempat tinggal"></textarea>
+          <span class="field__error" id="error-address"></span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Nomor Telepon <span class="field__required">*</span></span>
+          <input type="tel" class="field__control" id="field-phone" placeholder="08xxxxxxxxxx" />
+          <span class="field__error" id="error-phone"></span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <div>
+          <p class="verify-head"><span id="icon-verify"></span>Verifikasi Identitas</p>
+          <p class="verify-sub">Foto IC/KTP wajib diunggah untuk melakukan verifikasi identitas sebelum pengajuan dikirim.</p>
+        </div>
+
+        <div class="upload-zone" id="upload-zone">
+          <span id="icon-upload"></span>
+          <p>Tarik &amp; lepas foto di sini, atau <span>pilih file</span></p>
+          <p>JPG, JPEG, PNG, atau WEBP · Maksimal 5 MB</p>
+        </div>
+        <input type="file" id="file-input" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" />
+
+        <div class="upload-preview" id="upload-preview">
+          <div class="upload-preview__thumb" id="upload-preview-thumb"></div>
+          <div class="upload-preview__info">
+            <p class="upload-preview__name" id="upload-preview-name"></p>
+            <p class="upload-preview__size" id="upload-preview-size"></p>
+          </div>
+          <div class="upload-preview__actions">
+            <button type="button" class="btn btn--icon" id="btn-replace-file" aria-label="Ganti foto"><span id="icon-refresh"></span></button>
+            <button type="button" class="btn btn--icon" id="btn-remove-file" aria-label="Hapus foto"><span id="icon-trash"></span></button>
+          </div>
+        </div>
+        <span class="field__error" id="error-file"></span>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" style="margin-top:1.5rem;max-width:20rem" id="btn-open-preview">
+        Periksa Pengajuan <span id="icon-continue-arrow"></span>
+      </button>
+    </form>
+  </div>
+
+  <div class="modal" id="preview-modal">
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow">Langkah 2 dari 3</p>
+          <h2 class="ff-display">Periksa Pengajuan</h2>
+        </div>
+        <button type="button" class="modal__close" id="btn-close-preview"><span id="icon-close-modal"></span></button>
+      </div>
+      <div class="modal__body">
+        <div class="preview-row"><span id="icon-preview-service"></span><div><p class="preview-row__label">Layanan</p><p class="preview-row__value" id="preview-service"></p></div></div>
+        <div class="preview-row"><span id="icon-preview-user"></span><div><p class="preview-row__label">Nama Lengkap</p><p class="preview-row__value" id="preview-name"></p></div></div>
+        <div class="preview-row"><span id="icon-preview-id"></span><div><p class="preview-row__label">Nomor IC</p><p class="preview-row__value" id="preview-ic"></p></div></div>
+        <div class="preview-row"><span id="icon-preview-map"></span><div><p class="preview-row__label">Alamat</p><p class="preview-row__value" id="preview-address"></p></div></div>
+        <div class="preview-row" style="border-bottom:none"><span id="icon-preview-phone"></span><div><p class="preview-row__label">Nomor Telepon</p><p class="preview-row__value" id="preview-phone"></p></div></div>
+
+        <div>
+          <p class="preview-row__label" style="margin-top:.5rem">Foto IC/KTP</p>
+          <div class="preview-file">
+            <div id="preview-thumb"></div>
+            <div style="min-width:0">
+              <p class="preview-row__value" id="preview-filename" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></p>
+              <p style="font-size:.75rem;color:var(--slate-500)" id="preview-filesize"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-warning">
+          <span id="icon-warning"></span>
+          <p>Foto IC/KTP tidak dapat otomatis terlampir ke pesan WhatsApp. Setelah WhatsApp terbuka, lampirkan foto secara manual pada chat.</p>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--outline" id="btn-edit-preview">Kembali &amp; Edit</button>
+        <button type="button" class="btn btn--primary" id="btn-confirm-send"><span id="icon-confirm"></span>Kirim ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="view-success" class="success-page hidden">
+  <div class="success-page__seal" id="seal-success"></div>
+  <div class="success-card">
+    <div class="success-icon"><span id="icon-success"></span></div>
+    <h1 class="ff-display">Pengajuan Berhasil Disiapkan</h1>
+    <p class="success-card__desc">Data pengajuan telah disiapkan untuk dikirim melalui WhatsApp. Pastikan Anda mengirim pesan tersebut dan melampirkan foto IC/KTP.</p>
+    <div class="success-id-card">
+      <p>Request ID</p>
+      <p class="ff-mono" id="success-request-id"></p>
+    </div>
+    <div class="success-actions">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--gold" id="btn-open-wa-again"><span id="icon-wa-again"></span>Buka WhatsApp Lagi</a>
+      <button type="button" class="btn btn--ghost-dark" id="btn-copy-data"><span id="icon-copy"></span>Salin Data Pengajuan</button>
+      <button type="button" class="btn btn--ghost-dark" id="btn-go-home"><span id="icon-home"></span>Kembali ke Beranda</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-host"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ============================================================
+  // KONFIGURASI NOMOR WHATSAPP PETUGAS
+  // ============================================================
+  // Ganti nilai di bawah ini dengan nomor WhatsApp petugas yang akan
+  // menerima pengajuan pelayanan.
+  // Format: kode negara + nomor, TANPA tanda "+" dan TANPA spasi/strip.
+  // Contoh nomor Indonesia 0812-3456-7890 ditulis sebagai "6281234567890".
+  // Nomor ini sengaja TIDAK ditampilkan secara langsung di halaman, dan
+  // hanya digunakan untuk membentuk tautan wa.me pada tombol
+  // "Kirim ke WhatsApp".
+  var WHATSAPP_NUMBER = "6281234567890";
+
+  var ICONS = {
+    shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>',
+    "shield-check": '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+    "id-card": '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="12" r="1.8"/><path d="M13 10h5M13 14h4"/>',
+    car: '<path d="M4 16l1.5-5A2 2 0 0 1 7.4 9.5h9.2A2 2 0 0 1 18.5 11L20 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="20" r="1.4"/><circle cx="16.5" cy="20" r="1.4"/>',
+    truck: '<rect x="2" y="8" width="12" height="8" rx="1"/><path d="M14 11h4l3 3v2h-7z"/><circle cx="6.5" cy="18.5" r="1.4"/><circle cx="17" cy="18.5" r="1.4"/>',
+    bike: '<circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/><path d="M6 17l4-8h4l3 8M10 9h4M13 9l3 4"/>',
+    "file-check": '<path d="M8 3h6l4 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9.5 13.5l2 2 3.5-3.5"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+    briefcase: '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',
+    "help-circle": '<circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.3 1-1.3 1.9v.3"/><circle cx="12" cy="17" r="0.15" fill="currentColor" stroke="none"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-9 9"/>',
+    trash: '<path d="M5 7h14M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M7 7l1 13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-13"/>',
+    refresh: '<path d="M4 10a8 8 0 0 1 14.3-4.9M20 5v5h-5"/><path d="M20 14a8 8 0 0 1-14.3 4.9M4 19v-5h5"/>',
+    "check-circle": '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',
+    "alert-triangle": '<path d="M12 4l9 15H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.15" fill="currentColor" stroke="none"/>',
+    "alert-circle": '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16" r="0.15" fill="currentColor" stroke="none"/>',
+    "chevron-right": '<path d="M9 5l7 7-7 7"/>',
+    "chevron-down": '<path d="M5 9l7 7 7-7"/>',
+    "arrow-left": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    "arrow-right": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+    "message-circle": '<path d="M4 12a8 8 0 1 1 3 6.2L4 20l1.3-3.6A7.96 7.96 0 0 1 4 12z"/>',
+    "map-pin": '<path d="M12 21s7-6.6 7-11.5A7 7 0 0 0 5 9.5C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/>',
+    phone: '<path d="M6 3h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2L20 15v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-3z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 19c0-1.8-1.2-3.4-3-4.3"/>',
+    radio: '<circle cx="12" cy="14" r="3"/><path d="M6 14a6 6 0 0 1 12 0"/><path d="M3.5 14a8.5 8.5 0 0 1 17 0"/><path d="M9 3h6M12 3v3"/>',
+    check: '<path d="M4 12l5 5L20 6"/>',
+    home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v9a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1v-9"/>',
+    loader: '<path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'
+  };
+
+  function icon(name, cls, style){
+    var styleAttr = style ? ' style="' + style + '"' : '';
+    return '<svg class="icon ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + styleAttr + '>' + (ICONS[name] || '') + '</svg>';
+  }
+
+  function sealSvg(size, spin){
+    var ticks = '';
+    for (var i = 0; i < 24; i++){
+      var angle = (i * 360) / 24;
+      var rad = angle * Math.PI / 180;
+      var x1 = (100 + 84 * Math.cos(rad)).toFixed(2);
+      var y1 = (100 + 84 * Math.sin(rad)).toFixed(2);
+      var x2 = (100 + 90 * Math.cos(rad)).toFixed(2);
+      var y2 = (100 + 90 * Math.sin(rad)).toFixed(2);
+      ticks += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="currentColor" stroke-width="2"/>';
+    }
+    var shieldSize = Math.round(size * 0.4);
+    return '<div class="seal" style="width:' + size + 'px;height:' + size + 'px;">' +
+      '<svg viewBox="0 0 200 200" width="' + size + '" height="' + size + '" class="' + (spin ? 'seal-spin' : '') + '">' +
+      '<circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      '<circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="1"/>' + ticks +
+      '</svg><div class="seal__center">' + icon('shield', '', 'width:' + shieldSize + 'px;height:' + shieldSize + 'px') + '</div></div>';
+  }
+
+  var SERVICES = [
+    { id:'ktp', name:'KTP', fullName:'Kartu Tanda Penduduk', description:'Identitas resmi warga untuk keperluan administrasi sehari-hari.', icon:'id-card', requirements:['IC/KTP lama (jika ada)','Data pribadi lengkap dan valid','Foto IC/KTP wajib diunggah'] },
+    { id:'sim-a', name:'SIM A', fullName:'Surat Izin Mengemudi A', description:'Izin mengemudi kendaraan roda empat (mobil penumpang).', icon:'car', requirements:['IC/KTP','Data pribadi lengkap','Foto IC/KTP wajib diunggah'] },
+    { id:'sim-b', name:'SIM B', fullName:'Surat Izin Mengemudi B', description:'Izin mengemudi kendaraan besar seperti truk dan bus.', icon:'truck', requirements:['IC/KTP','Data pribadi lengkap','Foto IC/KTP wajib diunggah'] },
+    { id:'sim-c', name:'SIM C', fullName:'Surat Izin Mengemudi C', description:'Izin mengemudi kendaraan roda dua (sepeda motor).', icon:'bike', requirements:['IC/KTP','Data pribadi lengkap','Foto IC/KTP wajib diunggah'] },
+    { id:'skck', name:'SKCK', fullName:'Surat Keterangan Catatan Kepolisian', description:'Keterangan resmi mengenai riwayat catatan kepolisian.', icon:'file-check', requirements:['IC/KTP','Data pribadi lengkap','Tujuan pembuatan SKCK','Foto IC/KTP wajib diunggah'] },
+    { id:'weapon-license', name:'Weapon License', fullName:'Lisensi Kepemilikan Senjata', description:'Lisensi resmi kepemilikan senjata untuk kebutuhan roleplay.', icon:'target', requirements:['IC/KTP','Data sesuai jenis lisensi','Foto IC/KTP wajib diunggah'] },
+    { id:'business-license', name:'Business License', fullName:'Lisensi Usaha', description:'Izin resmi untuk menjalankan kegiatan usaha.', icon:'briefcase', requirements:['IC/KTP','Data sesuai jenis lisensi','Foto IC/KTP wajib diunggah'] },
+    { id:'other-license', name:'Other License', fullName:'Lisensi Lainnya', description:'Lisensi tambahan sesuai kebutuhan khusus lainnya.', icon:'help-circle', requirements:['IC/KTP','Data sesuai jenis lisensi','Foto IC/KTP wajib diunggah'] }
+  ];
+
+  var STEPS = [
+    { title:'Pilih Layanan', desc:'Pilih jenis dokumen atau lisensi yang ingin Anda ajukan.' },
+    { title:'Isi Formulir', desc:'Lengkapi data diri dan unggah foto IC/KTP sebagai verifikasi.' },
+    { title:'Periksa Pengajuan', desc:'Tinjau kembali seluruh data sebelum dikirim.' },
+    { title:'Kirim via WhatsApp', desc:'Kirim pesan yang telah disiapkan dan lampirkan foto IC/KTP secara manual.' }
+  ];
+
+  var FAQS = [
+    { q:'Apakah pengajuan diproses secara otomatis?', a:'Tidak. Pengajuan diteruskan melalui WhatsApp dan diproses langsung oleh petugas yang sedang bertugas.' },
+    { q:'Apakah foto IC/KTP otomatis terkirim?', a:'Belum. Karena keterbatasan sistem WhatsApp Click-to-Chat, foto perlu dilampirkan secara manual pada chat yang terbuka.' },
+    { q:'Berapa lama proses pelayanan?', a:'Waktu proses menyesuaikan jam operasional dan antrean petugas yang sedang bertugas.' },
+    { q:'Apakah data saya aman?', a:'Data hanya diproses di perangkat Anda dan dikirim langsung melalui WhatsApp pribadi Anda kepada petugas.' }
+  ];
+
+  var ALLOWED_TYPES = ['image/jpeg','image/jpg','image/png','image/webp'];
+  var MAX_SIZE = 5 * 1024 * 1024;
+  var FIELD_MAP = { fullName:'fullname', icNumber:'icnumber', birthPlaceDate:'birthdate', gender:'gender', address:'address', phone:'phone', serviceId:'service', file:'file' };
+
+  var currentFile = null;
+  var currentFileUrl = null;
+  var lastResult = null;
+  var toastTimer = null;
+
+  function generateRequestId(){
+    var year = new Date().getFullYear();
+    var num = String(Math.floor(Math.random() * 999999) + 1).padStart(6, '0');
+    return 'REQ-' + year + '-' + num;
+  }
+
+  function formatFileSize(bytes){
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function buildWaMessage(opts){
+    var genderMap = { 'Laki-laki':'Male', 'Perempuan':'Female' };
+    var lines = [
+      '━━━━━━━━━━━━━━━━━━━━',
+      'POLICE PUBLIC SERVICE',
+      'APPLICATION',
+      '━━━━━━━━━━━━━━━━━━━━',
+      '',
+      'Request ID:',
+      opts.requestId,
+      '',
+      'SERVICE:',
+      opts.service.name,
+      '',
+      'APPLICANT:',
+      opts.formData.fullName,
+      '',
+      'IC NUMBER:',
+      opts.formData.icNumber,
+      '',
+      'DATE OF BIRTH:',
+      opts.formData.birthPlaceDate,
+      '',
+      'GENDER:',
+      genderMap[opts.formData.gender] || opts.formData.gender,
+      '',
+      'ADDRESS:',
+      opts.formData.address,
+      '',
+      'PHONE:',
+      opts.formData.phone,
+      '',
+      '━━━━━━━━━━━━━━━━━━━━',
+      'IDENTITY VERIFICATION',
+      '━━━━━━━━━━━━━━━━━━━━',
+      '',
+      'IC/KTP:',
+      '[FILE UPLOADED] ' + opts.fileName,
+      '',
+      '━━━━━━━━━━━━━━━━━━━━',
+      '',
+      'Please review this application.',
+      '',
+      'Sent via Police Public Service'
+    ];
+    return lines.join('\n');
+  }
+
+  function buildWaLink(message){
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+  }
+
+  function copyToClipboard(text){
+    function done(){ showToast('success', 'Data pengajuan berhasil disalin.'); }
+    function fail(){ showToast('error', 'Gagal menyalin data. Silakan salin secara manual.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fail);
+    } else {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (err){ fail(); }
+    }
+  }
+
+  function showToast(type, text){
+    var host = document.getElementById('toast-host');
+    clearTimeout(toastTimer);
+    var isError = type === 'error';
+    host.innerHTML = '<div class="toast ' + (isError ? 'toast--error' : '') + '">' + icon(isError ? 'alert-circle' : 'check-circle', 'icon-16') + '<span>' + text + '</span></div>';
+    host.classList.add('is-visible');
+    toastTimer = setTimeout(function(){ host.classList.remove('is-visible'); }, 3200);
+  }
+
+  function getFormValues(){
+    return {
+      fullName: document.getElementById('field-fullname').value.trim(),
+      icNumber: document.getElementById('field-icnumber').value.trim(),
+      birthPlaceDate: document.getElementById('field-birthdate').value.trim(),
+      gender: document.getElementById('field-gender').value,
+      address: document.getElementById('field-address').value.trim(),
+      phone: document.getElementById('field-phone').value.trim(),
+      serviceId: document.getElementById('field-service').value
+    };
+  }
+
+  function validateForm(values, file){
+    var errors = {};
+    if (!values.fullName) errors.fullName = 'Nama lengkap wajib diisi.';
+    if (!values.icNumber) errors.icNumber = 'Nomor IC wajib diisi.';
+    if (!values.birthPlaceDate) errors.birthPlaceDate = 'Tempat/tanggal lahir wajib diisi.';
+    if (!values.gender) errors.gender = 'Jenis kelamin wajib dipilih.';
+    if (!values.address) errors.address = 'Alamat wajib diisi.';
+    if (!values.phone) errors.phone = 'Nomor telepon wajib diisi.';
+    if (!values.serviceId) errors.serviceId = 'Jenis pelayanan wajib dipilih.';
+    if (!file) errors.file = 'Foto IC/KTP wajib diunggah sebelum melanjutkan pengajuan.';
+    return errors;
+  }
+
+  function clearFieldErrors(){
+    Object.keys(FIELD_MAP).forEach(function(k){
+      var key = FIELD_MAP[k];
+      var errEl = document.getElementById('error-' + key);
+      if (errEl){ errEl.textContent = ''; errEl.style.display = 'none'; }
+      var inputEl = document.getElementById('field-' + key);
+      if (inputEl) inputEl.classList.remove('is-invalid');
+    });
+    document.getElementById('upload-zone').classList.remove('upload-zone--error');
+  }
+
+  function showFieldErrors(errors){
+    clearFieldErrors();
+    Object.keys(errors).forEach(function(k){
+      var key = FIELD_MAP[k];
+      var errEl = document.getElementById('error-' + key);
+      if (errEl){ errEl.textContent = errors[k]; errEl.style.display = 'flex'; }
+      if (k === 'file'){
+        document.getElementById('upload-zone').classList.add('upload-zone--error');
+      } else {
+        var inputEl = document.getElementById('field-' + key);
+        if (inputEl) inputEl.classList.add('is-invalid');
+      }
+    });
+  }
+
+  function renderServicesGrid(){
+    var el = document.getElementById('services-grid');
+    el.innerHTML = SERVICES.map(function(s, i){
+      var reqs = s.requirements.slice(0, 2).map(function(r){
+        return '<li>' + icon('check', 'icon-14') + '<span>' + r + '</span></li>';
+      }).join('');
+      return '<div class="service-card reveal" style="transition-delay:' + ((i % 3) * 80) + 'ms">' +
+        '<div class="service-card__icon">' + icon(s.icon) + '</div>' +
+        '<h3 class="ff-display service-card__name">' + s.name + '</h3>' +
+        '<p class="service-card__fullname">' + s.fullName + '</p>' +
+        '<p class="service-card__desc">' + s.description + '</p>' +
+        '<ul class="service-card__reqs">' + reqs + '</ul>' +
+        '<button type="button" class="service-card__cta" data-apply="' + s.id + '">Ajukan Sekarang ' + icon('chevron-right', 'icon-16') + '</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderRequirementsGrid(){
+    var el = document.getElementById('requirements-grid');
+    el.innerHTML = SERVICES.map(function(s){
+      var reqs = s.requirements.map(function(r){
+        return '<li>' + icon('check', 'icon-16') + '<span>' + r + '</span></li>';
+      }).join('');
+      return '<div class="requirement-card">' +
+        '<div class="requirement-card__head">' +
+        '<div class="requirement-card__title">' + icon(s.icon, 'icon-16') + '<span>' + s.name + '</span></div>' +
+        '<span class="badge-required">IC/KTP REQUIRED</span>' +
+        '</div>' +
+        '<ul class="requirement-card__list">' + reqs + '</ul>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderHeroPreview(){
+    var el = document.getElementById('hero-preview-list');
+    el.innerHTML = SERVICES.slice(0, 4).map(function(s){
+      return '<div class="hero-row">' +
+        '<div class="hero-row__icon">' + icon(s.icon, 'icon-16') + '</div>' +
+        '<p class="hero-row__name">' + s.name + '</p>' +
+        '<span class="hero-row__status">Tersedia</span>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderSteps(){
+    var el = document.getElementById('steps-grid');
+    el.innerHTML = STEPS.map(function(s, i){
+      return '<div class="step-card">' +
+        '<p class="ff-display step-card__num">' + String(i + 1).padStart(2, '0') + '</p>' +
+        '<p class="step-card__title">' + s.title + '</p>' +
+        '<p class="step-card__desc">' + s.desc + '</p>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderFaqs(){
+    var el = document.getElementById('faq-list');
+    el.innerHTML = FAQS.map(function(f, i){
+      return '<div class="faq-item" data-index="' + i + '">' +
+        '<button type="button" class="faq-question"><span>' + f.q + '</span>' + icon('chevron-down', 'icon-16 faq-chevron') + '</button>' +
+        '<p class="faq-answer">' + f.a + '</p>' +
+        '</div>';
+    }).join('');
+    el.querySelectorAll('.faq-question').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('is-open');
+        el.querySelectorAll('.faq-item').forEach(function(it){ it.classList.remove('is-open'); });
+        if (!isOpen) item.classList.add('is-open');
+      });
+    });
+  }
+
+  function renderServiceOptions(){
+    var el = document.getElementById('field-service');
+    el.innerHTML = SERVICES.map(function(s){
+      return '<option value="' + s.id + '">' + s.name + ' — ' + s.fullName + '</option>';
+    }).join('');
+  }
+
+  function updateServicePreview(){
+    var id = document.getElementById('field-service').value;
+    var matches = SERVICES.filter(function(x){ return x.id === id; });
+    var s = matches[0] || SERVICES[0];
+    document.getElementById('service-preview-icon').innerHTML = icon(s.icon, 'icon-20');
+    document.getElementById('service-preview-name').textContent = s.name + ' — ' + s.fullName;
+    return s;
+  }
+
+  function initReveal(){
+    var items = document.querySelectorAll('.reveal');
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('reveal--visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function(item){ obs.observe(item); });
+  }
+
+  function animateCounter(el, target, duration){
+    var start = null;
+    function step(ts){
+      if (start === null) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      el.textContent = Math.floor(progress * target);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  function showView(name){
+    document.getElementById('view-home').classList.toggle('hidden', name !== 'home');
+    document.getElementById('view-form').classList.toggle('hidden', name !== 'form');
+    document.getElementById('view-success').classList.toggle('hidden', name !== 'success');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function resetForm(){
+    document.getElementById('application-form').reset();
+    setFile(null);
+    clearFieldErrors();
+  }
+
+  function openForm(serviceId){
+    resetForm();
+    document.getElementById('field-service').value = serviceId || SERVICES[0].id;
+    updateServicePreview();
+    showView('form');
+  }
+
+  function setFile(file){
+    if (currentFileUrl){ URL.revokeObjectURL(currentFileUrl); currentFileUrl = null; }
+    currentFile = file;
+    if (file) currentFileUrl = URL.createObjectURL(file);
+    renderUpload();
+  }
+
+  function validateAndSetFile(file){
+    if (!file) return;
+    if (ALLOWED_TYPES.indexOf(file.type) === -1){
+      showToast('error', 'Format file tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.');
+      return;
+    }
+    if (file.size > MAX_SIZE){
+      showToast('error', 'Ukuran file melebihi 5 MB.');
+      return;
+    }
+    setFile(file);
+    document.getElementById('upload-zone').classList.remove('upload-zone--error');
+    document.getElementById('error-file').style.display = 'none';
+  }
+
+  function renderUpload(){
+    var zone = document.getElementById('upload-zone');
+    var preview = document.getElementById('upload-preview');
+    if (currentFile){
+      zone.style.display = 'none';
+      preview.style.display = 'flex';
+      document.getElementById('upload-preview-thumb').innerHTML = '<img src="' + currentFileUrl + '" alt="Preview IC/KTP" />';
+      document.getElementById('upload-preview-name').textContent = currentFile.name;
+      document.getElementById('upload-preview-size').textContent = formatFileSize(currentFile.size);
+    } else {
+      zone.style.display = 'block';
+      preview.style.display = 'none';
+    }
+  }
+
+  function openPreview(){
+    var values = getFormValues();
+    var errors = validateForm(values, currentFile);
+    if (Object.keys(errors).length > 0){
+      showFieldErrors(errors);
+      showToast('error', 'Periksa kembali data yang wajib diisi.');
+      return;
+    }
+    var matches = SERVICES.filter(function(s){ return s.id === values.serviceId; });
+    var service = matches[0] || SERVICES[0];
+    document.getElementById('preview-service').textContent = service.name + ' — ' + service.fullName;
+    document.getElementById('preview-name').textContent = values.fullName;
+    document.getElementById('preview-ic').textContent = values.icNumber;
+    document.getElementById('preview-address').textContent = values.address;
+    document.getElementById('preview-phone').textContent = values.phone;
+    document.getElementById('preview-filename').textContent = currentFile.name;
+    document.getElementById('preview-filesize').textContent = formatFileSize(currentFile.size);
+    document.getElementById('preview-thumb').innerHTML = currentFileUrl ? '<img src="' + currentFileUrl + '" alt="IC/KTP" />' : '';
+    document.getElementById('preview-modal').classList.add('is-open');
+  }
+
+  function closePreview(){
+    document.getElementById('preview-modal').classList.remove('is-open');
+  }
+
+  function confirmSend(){
+    var confirmBtn = document.getElementById('btn-confirm-send');
+    var editBtn = document.getElementById('btn-edit-preview');
+    confirmBtn.disabled = true;
+    editBtn.disabled = true;
+    confirmBtn.innerHTML = icon('loader', 'icon-16 spin') + 'Menyiapkan...';
+
+    setTimeout(function(){
+      var values = getFormValues();
+      var matches = SERVICES.filter(function(s){ return s.id === values.serviceId; });
+      var service = matches[0] || SERVICES[0];
+      var requestId = generateRequestId();
+      var message = buildWaMessage({ requestId: requestId, service: service, formData: values, fileName: currentFile.name });
+      var link = buildWaLink(message);
+      window.open(link, '_blank', 'noopener,noreferrer');
+
+      lastResult = { requestId: requestId, waLink: link, message: message };
+
+      confirmBtn.disabled = false;
+      editBtn.disabled = false;
+      confirmBtn.innerHTML = icon('message-circle', 'icon-16') + 'Kirim ke WhatsApp';
+      closePreview();
+      showSuccess(lastResult);
+    }, 700);
+  }
+
+  function showSuccess(result){
+    document.getElementById('success-request-id').textContent = result.requestId;
+    document.getElementById('btn-open-wa-again').setAttribute('href', result.waLink);
+    showView('success');
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    document.getElementById('nav-toggle').innerHTML = icon('menu', 'icon-20');
+    document.getElementById('icon-hero-shield').innerHTML = icon('shield', 'icon-14');
+    document.getElementById('icon-hero-arrow').innerHTML = icon('arrow-right', 'icon-16');
+    document.getElementById('icon-clock-panel').innerHTML = icon('clock', 'icon-24');
+    document.getElementById('icon-contact-users').innerHTML = icon('users', 'icon-20');
+    document.getElementById('icon-contact-radio').innerHTML = icon('radio', 'icon-20');
+    document.getElementById('icon-contact-clock').innerHTML = icon('clock', 'icon-20');
+    document.getElementById('icon-back').innerHTML = icon('arrow-left', 'icon-16');
+    document.getElementById('icon-verify').innerHTML = icon('shield-check', 'icon-16');
+    document.getElementById('icon-upload').innerHTML = icon('upload', 'icon-32');
+    document.getElementById('icon-refresh').innerHTML = icon('refresh', 'icon-16');
+    document.getElementById('icon-trash').innerHTML = icon('trash', 'icon-16');
+    document.getElementById('icon-continue-arrow').innerHTML = icon('arrow-right', 'icon-16');
+    document.getElementById('icon-close-modal').innerHTML = icon('x', 'icon-20');
+    document.getElementById('icon-preview-service').innerHTML = icon('shield', 'icon-16');
+    document.getElementById('icon-preview-user').innerHTML = icon('user', 'icon-16');
+    document.getElementById('icon-preview-id').innerHTML = icon('id-card', 'icon-16');
+    document.getElementById('icon-preview-map').innerHTML = icon('map-pin', 'icon-16');
+    document.getElementById('icon-preview-phone').innerHTML = icon('phone', 'icon-16');
+    document.getElementById('icon-warning').innerHTML = icon('alert-triangle', 'icon-16');
+    document.getElementById('icon-confirm').innerHTML = icon('message-circle', 'icon-16');
+    document.getElementById('icon-success').innerHTML = icon('check-circle', 'icon-32');
+    document.getElementById('icon-wa-again').innerHTML = icon('message-circle', 'icon-16');
+    document.getElementById('icon-copy').innerHTML = icon('copy', 'icon-16');
+    document.getElementById('icon-home').innerHTML = icon('home', 'icon-16');
+
+    document.getElementById('seal-navbar').innerHTML = sealSvg(36, false);
+    document.getElementById('seal-navbar').style.color = 'var(--navy-950)';
+    document.getElementById('seal-hero').innerHTML = sealSvg(420, true);
+    document.getElementById('seal-footer').innerHTML = sealSvg(40, false);
+    document.getElementById('seal-footer').style.color = 'var(--gold-400)';
+    document.getElementById('seal-form').innerHTML = sealSvg(32, false);
+    document.getElementById('seal-form').style.color = 'var(--navy-950)';
+    document.getElementById('seal-success').innerHTML = sealSvg(320, false);
+
+    renderServicesGrid();
+    renderRequirementsGrid();
+    renderHeroPreview();
+    renderSteps();
+    renderFaqs();
+    renderServiceOptions();
+    updateServicePreview();
+    initReveal();
+    animateCounter(document.getElementById('hero-counter'), SERVICES.length, 1200);
+
+    window.addEventListener('scroll', function(){
+      document.getElementById('navbar').classList.toggle('is-scrolled', window.scrollY > 8);
+    });
+
+    var navToggle = document.getElementById('nav-toggle');
+    var mobileMenu = document.getElementById('mobile-menu');
+    navToggle.addEventListener('click', function(){
+      var isOpen = mobileMenu.classList.toggle('is-open');
+      navToggle.innerHTML = isOpen ? icon('x', 'icon-20') : icon('menu', 'icon-20');
+    });
+
+    document.querySelectorAll('[data-scroll-to]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        var id = el.getAttribute('data-scroll-to');
+        var target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        mobileMenu.classList.remove('is-open');
+        navToggle.innerHTML = icon('menu', 'icon-20');
+      });
+    });
+
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest('[data-apply]');
+      if (btn){ openForm(btn.getAttribute('data-apply') || SERVICES[0].id); }
+    });
+
+    document.getElementById('field-service').addEventListener('change', updateServicePreview);
+
+    ['fullname','icnumber','birthdate','address','phone'].forEach(function(key){
+      document.getElementById('field-' + key).addEventListener('input', function(){
+        this.classList.remove('is-invalid');
+        var err = document.getElementById('error-' + key);
+        if (err) err.style.display = 'none';
+      });
+    });
+    document.getElementById('field-gender').addEventListener('change', function(){
+      this.classList.remove('is-invalid');
+      document.getElementById('error-gender').style.display = 'none';
+    });
+
+    var uploadZone = document.getElementById('upload-zone');
+    var fileInput = document.getElementById('file-input');
+    uploadZone.addEventListener('click', function(){ fileInput.click(); });
+    uploadZone.addEventListener('dragover', function(e){ e.preventDefault(); uploadZone.classList.add('dragover'); });
+    uploadZone.addEventListener('dragleave', function(){ uploadZone.classList.remove('dragover'); });
+    uploadZone.addEventListener('drop', function(e){
+      e.preventDefault();
+      uploadZone.classList.remove('dragover');
+      var file = e.dataTransfer.files && e.dataTransfer.files[0];
+      validateAndSetFile(file);
+    });
+    fileInput.addEventListener('change', function(e){
+      validateAndSetFile(e.target.files && e.target.files[0]);
+    });
+    document.getElementById('btn-replace-file').addEventListener('click', function(){ fileInput.click(); });
+    document.getElementById('btn-remove-file').addEventListener('click', function(){ setFile(null); });
+
+    document.getElementById('application-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      openPreview();
+    });
+
+    document.getElementById('btn-cancel-form').addEventListener('click', function(){ showView('home'); });
+
+    document.getElementById('btn-close-preview').addEventListener('click', closePreview);
+    document.getElementById('btn-edit-preview').addEventListener('click', closePreview);
+    document.getElementById('modal-backdrop').addEventListener('click', closePreview);
+    document.getElementById('btn-confirm-send').addEventListener('click', confirmSend);
+
+    document.getElementById('btn-copy-data').addEventListener('click', function(){
+      if (lastResult) copyToClipboard(lastResult.message);
+    });
+    document.getElementById('btn-go-home').addEventListener('click', function(){ showView('home'); });
+  });
+})();
+</script>
+</body>
+</html>
